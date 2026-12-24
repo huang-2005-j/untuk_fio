@@ -172,3 +172,36 @@
       noCount++;
 
       yesScale = Math.min(yesScale + 0.15, 2.2);
+      yesBtn.style.transform = `scale(${yesScale})`;
+    }
+
+    // Jalan di laptop (hover) & HP (sentuh)
+    noBtn.addEventListener('mouseover', moveNoButton);
+    noBtn.addEventListener('touchstart', moveNoButton, { passive: false });
+    noBtn.addEventListener('click', moveNoButton);
+
+    yesBtn.addEventListener('click', () => {
+      emoji.textContent = '🥰';
+      question.textContent = 'Yeay! Aku juga sayang banget sama FIO! ❤️';
+      subtext.textContent = 'Screenshot layar ini terus kirim ke aku ya! ✨';
+      btnGroup.style.display = 'none';
+      noBtn.style.display = 'none';
+
+      // Efek hujan hati
+      const hearts = ['❤️', '💖', '💕', '✨', '🥰'];
+      for (let i = 0; i < 40; i++) {
+        setTimeout(() => {
+          const h = document.createElement('div');
+          h.className = 'floating-heart';
+          h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+          h.style.left = `${Math.random() * 100}vw`;
+          h.style.bottom = `-20px`;
+          h.style.fontSize = `${Math.random() * 1.5 + 1}rem`;
+          document.body.appendChild(h);
+          setTimeout(() => h.remove(), 2600);
+        }, i * 70);
+      }
+    });
+  </script>
+</body>
+</html>
